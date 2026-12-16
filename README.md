@@ -284,24 +284,26 @@ Versions follow [semantic versioning](https://semver.org) and always have three 
 (`X.Y.Z`). Images are published to
 `ghcr.io/agencianet-digital/mailcow-gatekeeper` for `linux/amd64` and `linux/arm64`:
 
-| Image tag | Built from |
+| Image tag | Points to |
 |---|---|
-| `X.Y.Z` | the release tag `vX.Y.Z` (or `X.Y.Z`) |
-| `latest` | the newest release tag |
-| `main` | the newest commit on `main` (unreleased) |
+| `X.Y.Z` | that release |
+| `latest` | the newest release |
 
 Pin a version (`:2.0.0`) in production.
 
-To make a release, merge the pull requests to include, then tag `main` and push the tag:
+Releases are automatic. When a pull request is merged into `main` and it changes what goes
+into the image (`mailcow_gatekeeper/`, `Dockerfile` or `requirements.txt`), GitHub Actions
+runs the tests, publishes the image under the next version and tags the merge commit with it
+(`X.Y.Z`, no `v`). Changes to anything else (README, examples, tests, LICENSE, dotfiles,
+`.github/`) don't make a release.
 
-```sh
-git switch main && git pull
-git tag v2.0.0
-git push origin v2.0.0
-```
+The next version is the newest tag with the patch number increased (`2.0.0` → `2.0.1`). Add
+the label `release:minor` (`2.1.0`) or `release:major` (`3.0.0`) to the pull request before
+merging it for a bigger step.
 
-Or create a release with a new `vX.Y.Z` tag on GitHub's Releases page. Either way, GitHub
-Actions builds and publishes the image.
+To release by hand, for example after a change that didn't trigger a release, open
+**Actions → CI → Run workflow** on `main` and choose which part to increase. A commit that
+already has a release tag is not released again.
 
 ## Development
 
