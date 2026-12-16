@@ -2,7 +2,7 @@ name: CI
 
 # Pull requests: test and build the image (not pushed).
 # Merges to main that change what goes into the image: test, then release a new version:
-# push the image as X.Y.Z and latest, then tag the commit X.Y.Z.
+# push the image as X.Y.Z and latest, then create the GitHub release (and tag) X.Y.Z.
 # Other files (README, examples, tests, dotfiles, .github, LICENSE) never trigger a release.
 on:
   pull_request:
@@ -135,11 +135,15 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      # Tagged only after the image is pushed, so a failed build leaves no tag behind.
-      - name: Tag the release
+      # Created only after the image is pushed, so a failed build leaves no tag behind.
+      # The GitHub release also creates the X.Y.Z tag on this commit; its notes list the
+      # pull requests merged since the previous release.
+      - name: Create the GitHub release
         if: steps.version.outputs.version
         env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          git tag "$VERSION" "$GITHUB_SHA"
-          git push origin "refs/tags/$VERSION"
+          gh release create "$VERSION" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes \
+            --notes "Image: \`$IMAGE:$VERSION\` (linux/amd64, linux/arm64)."

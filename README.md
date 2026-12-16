@@ -293,8 +293,9 @@ Pin a version (`:2.0.0`) in production.
 
 Releases are automatic. When a pull request is merged into `main` and it changes what goes
 into the image (`mailcow_gatekeeper/`, `Dockerfile` or `requirements.txt`), GitHub Actions
-runs the tests, publishes the image under the next version and tags the merge commit with it
-(`X.Y.Z`, no `v`). Changes to anything else (README, examples, tests, LICENSE, dotfiles,
+runs the tests, publishes the image under the next version, then creates a GitHub release
+with that version (`X.Y.Z`, no `v`). The release tags the merge commit, and its notes list
+the pull requests merged since the previous release. Changes to anything else (README, examples, tests, LICENSE, dotfiles,
 `.github/`) don't make a release.
 
 The next version is the newest tag with the patch number increased (`2.0.0` → `2.0.1`). Add
