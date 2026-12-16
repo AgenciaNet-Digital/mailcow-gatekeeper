@@ -1,0 +1,45 @@
+# mailcow-gatekeeper policy.
+# Copy to data/conf/extra/mailcow-gatekeeper/policy.yml in your mailcow directory.
+# Changes are picked up within SYNC_INTERVAL_SECONDS, without a restart. If the edited file
+# is invalid, the error is logged and the previous policy stays in effect.
+#
+# Senders are a domain (which also covers its subdomains) or a single mailbox. When several
+# rules match, the most specific one wins: mailbox, then domain, then parent domain.
+
+defaults:
+  # Days a recipient stays listed, for watched senders without their own expiration_days.
+  # 0 = forever.
+  expiration_days: 30
+  # What happens to mail sent to a listed recipient by a sender without a rule under
+  # `actions`, including senders that are not watched. discard or error.
+  action: discard
+
+invalid_recipients:
+  # Domains and/or addresses that are never listed. Listed entries that match are removed.
+  never_list: []
+  #  - partner.example
+  #  - someone@elsewhere.example
+
+# Senders whose bounces put recipients on the list. At least one is required.
+watch:
+  - sender: example.com
+    expiration_days: 365
+    # Mailboxes of this domain whose bounces never list anyone.
+    except:
+      - noreply@example.com
+  - sender: ceo@example.org
+    # No expiration_days: defaults.expiration_days applies.
+
+# What happens when a sender mails a listed recipient. Senders need not be watched.
+#   discard: the message is accepted and silently dropped.
+#   error:   the message is refused at once with "550 5.1.1", so the sender sees an error.
+actions:
+  - sender: example.com
+    action: error
+  - sender: boss@example.com
+    action: discard
+
+# Optional: the text used for each action.
+action_templates:
+  discard: "Discarded: recipient does not exist (cached)"
+  error: "Recipient does not exist (cached)"

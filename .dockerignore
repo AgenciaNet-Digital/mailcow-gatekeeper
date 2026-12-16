@@ -1,0 +1,4 @@
+*
+!mailcow_gatekeeper/
+!requirements.txt
+**/__pycache__
