@@ -125,6 +125,9 @@ class Service:
             os.unlink(health.HEARTBEAT_FILE)
         except FileNotFoundError:
             pass
+        if cfg.startup_delay:
+            log.info("Waiting %ds before touching mailcow", cfg.startup_delay)
+            time.sleep(cfg.startup_delay)
         self._apply_never_list()
         self._wait_for_mailcow()
         self.sync()

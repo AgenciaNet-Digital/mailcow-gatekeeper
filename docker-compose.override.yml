@@ -32,6 +32,8 @@ services:
       - DRY_RUN=false
 
       # --- Timing ---
+      # Wait this long after boot before touching the rest of mailcow (0 = no wait).
+      - STARTUP_DELAY_SECONDS=60
       # How often new entries are applied, expired ones removed and state saved.
       # The health check fails after 3x this value (at least 120 s) without progress.
       - SYNC_INTERVAL_SECONDS=60
