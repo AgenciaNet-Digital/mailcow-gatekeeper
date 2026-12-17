@@ -209,6 +209,7 @@ default value.
 |---|---|---|
 | `POLICY_FILE` | `/app/state/policy.yml` | The [policy file](#policy-file). |
 | `SYNC_INTERVAL_SECONDS` | `60` | How often new entries are written to postfix, expired ones removed, the policy file checked for changes, and state saved. |
+| `STARTUP_DELAY_SECONDS` | `60` | At startup, how long to wait before the first interaction with mailcow (Docker API, access maps, postfix). `0` disables the wait. |
 | `LOOKBACK_SECONDS` | `3600` | At startup, how much log history before the last processed position is re-read. Messages still in flight are then recognized. |
 | `DRY_RUN` | `false` | Only log what would be added; write nothing. |
 | `DBNAME`, `DBUSER`, `DBPASS` | from `mailcow.conf` | Used to read mailcow's domains. The password is passed to the MariaDB client through its environment, never its command line. |

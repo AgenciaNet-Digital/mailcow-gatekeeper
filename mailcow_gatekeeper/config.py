@@ -56,6 +56,7 @@ class Config:
     db_pass: str
     db_name: str
     log_level: str
+    startup_delay: int = 60
 
     @classmethod
     def from_env(cls) -> Config:
@@ -79,4 +80,5 @@ class Config:
             db_pass=db_pass,
             db_name=_env("DBNAME", "mailcow"),
             log_level=_env("LOG_LEVEL", "INFO").upper(),
+            startup_delay=_int("STARTUP_DELAY_SECONDS", 60),
         )
