@@ -1,4 +1,4 @@
-FROM python:3.13-alpine
+FROM python:3.15-alpine
 
 # tzdata makes TZ work for log timestamps and expiry dates.
 RUN apk add --no-cache tzdata
